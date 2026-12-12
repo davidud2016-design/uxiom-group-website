@@ -18,7 +18,7 @@ async function verifyTurnstile(token, ip, secret) {
     method: "POST", body
   });
   const data = await result.json();
-  return data.success === true;
+  return data;
 }
 async function getGraphToken(env) {
   const url = `https://login.microsoftonline.com/${encodeURIComponent(env.M365_TENANT_ID)}/oauth2/v2.0/token`;
@@ -60,7 +60,7 @@ export default {
     if (!env.TURNSTILE_SECRET_KEY || !token) return json({error: "Spam protection is not configured. Please email us directly."}, 503);
     const ip = request.headers.get("CF-Connecting-IP");
     if (!(await verifyTurnstile(token, ip, env.TURNSTILE_SECRET_KEY))) {
-      return json({error: "Security verification failed. Please try again."}, 403);
+      return json({error: "Tuns failed."}, 403);
     }
 
     try {
